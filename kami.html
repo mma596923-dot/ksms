@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SystemGuard | Жүйелік қауіпсіздік</title>
+
+<style>
+:root{
+ --bg:#181818;
+ --surface:#202020;
+ --card:#252D37;
+ --blue:#35465A;
+ --blue2:#435970;
+ --copper:#B87333;
+ --copper-light:#D3975C;
+ --white:#F3F3F3;
+ --muted:#A6ADB5;
+ --border:#343C46;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.container{width:min(1160px,91%);margin:auto}
+
+/* NAVIGATION */
+header{
+ position:sticky;top:0;z-index:1000;
+ background:rgba(24,24,24,.96);
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(15px);
+}
+.nav{
+ min-height:76px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{
+ font-size:23px;font-weight:900;
+ letter-spacing:1px;
+}
+.logo span{color:var(--copper)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{
+ color:#C0C5CC;font-size:13px;
+ transition:.2s;
+}
+.nav-links a:hover{color:var(--copper-light)}
+.nav-btn{
+ border:1px solid var(--copper);
+ color:var(--copper-light);
+ background:transparent;
+ padding:9px 15px;border-radius:5px;
+ cursor:pointer;
+}
+.menu-btn{
+ display:none;background:none;
+ border:0;color:white;font-size:25px;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+ min-height:590px;
+ display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(24,24,24,.98) 0%,rgba(24,24,24,.87) 55%,rgba(24,24,24,.55) 100%),
+ linear-gradient(135deg,#35465A,#181818);
+ border-bottom:1px solid var(--border);
+}
+.hero-content{max-width:750px;padding:90px 0}
+.eyebrow{
+ color:var(--copper-light);
+ font-size:12px;font-weight:bold;
+ letter-spacing:3px;
+ margin-bottom:22px;
+}
+.hero h1{
+ font-size:clamp(36px,5.5vw,64px);
+ line-height:1.14;
+ margin-bottom:23px;
+ letter-spacing:-1.5px;
+}
+.hero h1 span{color:var(--copper-light)}
+.hero p{
+ color:#BBC1C8;max-width:650px;
+ font-size:16px;margin-bottom:30px;
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+ padding:13px 23px;
+ background:var(--copper);
+ color:white;border:1px solid var(--copper);
+ border-radius:5px;font-weight:bold;
+ display:inline-block;cursor:pointer;
+ transition:.2s;
+}
+.btn:hover{background:#965B29;transform:translateY(-2px)}
+.btn-outline{
+ background:transparent;border:1px solid #657384;
+}
+.btn-outline:hover{background:var(--blue)}
+.hero-label{
+ display:inline-block;
+ border:1px solid #705033;
+ padding:7px 13px;
+ color:var(--copper-light);
+ font-size:11px;
+ letter-spacing:1px;
+ margin-bottom:23px;
+}
+
+/* SECTIONS */
+section{padding:85px 0;scroll-margin-top:75px}
+.section-top{margin-bottom:35px}
+.section-number{
+ color:var(--copper);
+ font-size:12px;font-weight:bold;
+ letter-spacing:2px;margin-bottom:10px;
+}
+.section-title{
+ font-size:clamp(27px,4vw,37px);
+ line-height:1.3;margin-bottom:12px;
+}
+.section-desc{color:var(--muted);max-width:720px;font-size:15px}
+.line{
+ width:55px;height:3px;
+ background:var(--copper);margin-top:18px;
+}
+.alt{background:#1D232B}
+
+/* CARDS */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:18px;
+}
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:25px;border-radius:8px;
+ transition:.25s;
+}
+.card:hover{
+ border-color:var(--copper);
+ transform:translateY(-4px);
+}
+.card-icon{
+ width:47px;height:47px;
+ background:#35465A;
+ border:1px solid #536477;
+ display:flex;align-items:center;
+ justify-content:center;
+ font-size:23px;border-radius:7px;
+ margin-bottom:19px;
+}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted)}
+.card-tag{
+ display:inline-block;
+ color:var(--copper-light);
+ font-size:11px;letter-spacing:1px;
+ margin-bottom:10px;
+}
+
+/* INFORMATION */
+.info-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+}
+.info-box{
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:28px;border-radius:8px;
+}
+.info-box h3{font-size:21px;margin-bottom:15px}
+.info-box p{color:var(--muted);margin-bottom:12px;font-size:14px}
+.info-box ul{padding-left:20px;color:var(--muted);font-size:14px}
+.info-box li{margin:7px 0}
+.highlight{color:var(--copper-light);font-weight:bold}
+
+/* COMMANDS */
+.command-box{
+ background:#15191E;
+ border:1px solid #3C4652;
+ border-radius:7px;
+ margin:18px 0;
+ overflow:hidden;
+}
+.command-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ padding:11px 15px;
+ background:#35465A;
+ font-size:12px;
+}
+.command-head span{color:#E0E5EA}
+.copy-btn{
+ background:var(--copper);border:0;
+ color:white;padding:7px 12px;
+ border-radius:4px;cursor:pointer;font-size:12px;
+}
+.command-box code{
+ display:block;padding:18px;
+ color:#D6B28C;
+ font-family:Consolas,monospace;
+ font-size:14px;overflow-x:auto;
+ white-space:pre-wrap;
+}
+.steps{display:grid;gap:13px}
+.step{
+ display:flex;gap:18px;
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:19px;border-radius:7px;
+}
+.step-num{
+ min-width:37px;height:37px;
+ display:flex;align-items:center;justify-content:center;
+ background:var(--copper);
+ color:white;font-weight:bold;border-radius:5px;
+}
+.step p{color:var(--muted);font-size:14px}
+.step h4{margin-bottom:5px}
+
+/* NOTE */
+.note{
+ background:#293440;
+ border-left:4px solid var(--copper);
+ padding:18px 20px;
+ border-radius:4px;
+ margin:20px 0;color:#D1D7DF;
+ font-size:14px;
+}
+
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{
+ width:100%;border-collapse:collapse;
+ background:var(--card);
+}
+th,td{
+ padding:15px;text-align:left;
+ border:1px solid var(--border);
+ font-size:14px;
+}
+th{background:var(--blue);color:white}
+td{color:#C3C9D0}
+tr:hover td{background:#303B47}
+
+/* RECOVERY */
+.recovery{
+ background:linear-gradient(120deg,#35465A,#252D37);
+ padding:35px;border-radius:9px;
+ border:1px solid #526478;
+}
+.recovery h3{font-size:24px;margin-bottom:12px}
+.recovery p{color:#D1D7DF;margin-bottom:15px}
+
+/* CHECKLIST */
+.checklist{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:8px;padding:25px;
+}
+.check-item{
+ display:flex;align-items:center;
+ gap:13px;padding:13px 5px;
+ border-bottom:1px solid var(--border);
+ color:#D0D5DC;font-size:14px;
+ cursor:pointer;
+}
+.check-item:last-child{border:0}
+.check-item input{
+ accent-color:var(--copper);
+ width:17px;height:17px;
+}
+.progress-bg{
+ height:7px;background:#15191E;
+ border-radius:10px;margin:18px 0 8px;
+ overflow:hidden;
+}
+.progress{
+ height:100%;width:0%;
+ background:var(--copper);
+ transition:.3s;
+}
+
+/* QUIZ */
+.quiz-box{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:9px;padding:30px;
+}
+.question{
+ padding:20px 0;
+ border-bottom:1px solid var(--border);
+}
+.question h3{font-size:16px;margin-bottom:13px}
+.answer{
+ display:block;
+ padding:11px 14px;
+ margin:8px 0;
+ background:#202832;
+ border:1px solid #394858;
+ border-radius:5px;
+ cursor:pointer;font-size:14px;
+ color:#D1D7DF;
+}
+.answer:hover{border-color:var(--copper)}
+.answer input{accent-color:var(--copper);margin-right:9px}
+#result{
+ margin-top:20px;padding:15px;
+ border-radius:5px;display:none;
+ background:#202832;
+ font-weight:bold;
+}
+#result.show{display:block}
+
+/* SOURCES */
+.source{
+ display:block;
+ padding:17px;
+ margin:10px 0;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:5px;
+ color:#D3D8DF;font-size:14px;
+}
+.source:hover{border-color:var(--copper);color:var(--copper-light)}
+.source span{color:var(--copper-light);margin-right:10px}
+
+/* FOOTER */
+footer{
+ background:#121212;
+ border-top:1px solid var(--border);
+ padding:45px 0 20px;
+}
+.footer-content{
+ display:flex;justify-content:space-between;
+ gap:30px;flex-wrap:wrap;
+}
+footer p{color:var(--muted);font-size:13px;margin-top:10px}
+.footer-bottom{
+ border-top:1px solid var(--border);
+ margin-top:30px;padding-top:20px;
+ color:#747D87;font-size:12px;
+}
+
+/* LIGHT MODE */
+body.light{
+ --bg:#F0F1F2;
+ --surface:#fff;
+ --card:#fff;
+ --blue:#35465A;
+ --blue2:#435970;
+ --white:#20252B;
+ --muted:#66717C;
+ --border:#D6D9DE;
+}
+body.light header{background:rgba(240,241,242,.97)}
+body.light .nav-links a{color:#46515D}
+body.light .nav-btn{color:#965B29}
+body.light .hero{background:linear-gradient(110deg,#273443,#536476)}
+body.light .alt{background:#E5E8EC}
+body.light .card,body.light .info-box,
+body.light .step,body.light .checklist,
+body.light .quiz-box{background:#fff}
+body.light .card p,body.light .info-box p,
+body.light .info-box ul,body.light .step p{color:#66717C}
+body.light .command-box{background:#171B20}
+body.light .answer{background:#F1F3F5;color:#303943}
+body.light .note{color:#25303B}
+body.light footer{background:#E2E5E9}
+body.light .check-item{color:#303943}
+body.light .hero p{color:#E0E4E9}
+
+@media(max-width:850px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;
+  width:100%;padding:20px;
+  background:#202020;
+  flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.active{display:flex}
+ .menu-btn{display:block}
+ .info-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ .hero{min-height:510px}
+ .hero-content{padding:65px 0}
+ section{padding:60px 0}
+ .recovery{padding:23px}
+ .quiz-box{padding:17px}
+ .footer-content{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">SYSTEM<span>GUARD.</span></a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Басты бет</a>
+   <a href="#about">Тақырып</a>
+   <a href="#windows">Windows</a>
+   <a href="#linux">Linux</a>
+   <a href="#recovery">Қалпына келтіру</a>
+   <a href="#quiz">Тест</a>
+  </nav>
+
+  <div style="display:flex;gap:12px;align-items:center">
+   <button class="nav-btn" onclick="toggleTheme()">◐ Тақырып</button>
+   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+ </div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="hero-label">INFORMATION SECURITY / 2026</div>
+   <div class="eyebrow">SYSTEM ADMINISTRATION</div>
+
+   <h1>
+    Операциялық жүйелердің
+    <span>жүйелік файлдарын қорғау</span>
+   </h1>
+
+   <p>
+    Windows Server және Linux операциялық жүйелерінің
+    жүйелік файлдарын қорғау, қауіпсіздігін тексеру
+    және апаттық жағдайлардан кейін қалпына келтіру
+    технологияларын үйреніңіз.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#about" class="btn">Оқуды бастау →</a>
+    <a href="#quiz" class="btn btn-outline">Білімді тексеру</a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<main>
+
+<!-- ABOUT -->
+
+<section id="about">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">01 / INTRODUCTION</div>
+   <h2 class="section-title">Тақырып туралы ақпарат</h2>
+   <p class="section-desc">
+    Жүйелік файлдарды қорғау — операциялық жүйенің
+    тұрақты әрі қауіпсіз жұмыс істеуінің маңызды бөлігі.
+   </p>
+   <div class="line"></div>
+  </div>
+
+  <div class="info-grid">
+   <div class="info-box">
+    <h3>Жүйелік файл дегеніміз не?</h3>
+    <p>
+     Жүйелік файлдар — операциялық жүйенің жұмыс істеуіне
+     қажетті арнайы файлдар. Олар жүйені іске қосу,
+     құрылғыларды басқару және бағдарламаларды орындау
+     міндеттерін атқарады.
+    </p>
+    <ul>
+     <li>Операциялық жүйенің негізгі компоненттері.</li>
+     <li>Драйверлер мен кітапханалар.</li>
+     <li>Конфигурациялық файлдар.</li>
+     <li>Жүктеу файлдары.</li>
+    </ul>
+   </div>
+
+   <div class="info-box">
+    <h3>Неліктен оларды қорғау қажет?</h3>
+    <p>
+     Жүйелік файлдардың бұзылуы компьютердің немесе
+     сервердің жұмысына кері әсер етуі мүмкін.
+    </p>
+    <ul>
+     <li>Рұқсатсыз өзгерістерден қорғау.</li>
+     <li>Зиянды бағдарламаларды анықтау.</li>
+     <li>Ақпараттың жоғалуын болдырмау.</li>
+     <li>Жүйенің жұмысын қалпына келтіру.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="grid" style="margin-top:25px">
+   <div class="card">
+    <div class="card-icon">🔐</div>
+    <div class="card-tag">01 / PROTECTION</div>
+    <h3>Қорғау</h3>
+    <p>Файлдарға қол жеткізуді шектеу және қауіпсіздік ережелерін қолдану.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🔍</div>
+    <div class="card-tag">02 / ANALYSIS</div>
+    <h3>Тексеру</h3>
+    <p>Файлдардың бүтіндігін тексеру және өзгерістерді анықтау.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">💾</div>
+    <div class="card-tag">03 / BACKUP</div>
+    <h3>Резервтік көшіру</h3>
+    <p>Маңызды файлдардың қосымша көшірмелерін сақтау.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">♻️</div>
+    <div class="card-tag">04 / RECOVERY</div>
+    <h3>Қалпына келтіру</h3>
+    <p>Бұзылған жүйені жұмыс жағдайына қайта келтіру.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WINDOWS -->
+
+<section class="alt" id="windows">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">02 / WINDOWS SERVER</div>
+   <h2 class="section-title">Windows Server жүйесін қорғау</h2>
+   <p class="section-desc">
+    Windows Server — серверлер мен желілік инфрақұрылымды
+    басқаруға арналған операциялық жүйе.
+   </p>
+   <div class="line"></div>
+  </div>
+
+  <div class="info-grid">
+   <div class="info-box">
+    <h3>Windows Server қауіпсіздігі</h3>
+    <p>
+     Windows Server жүйесінде файлдардың қауіпсіздігін
+     қамтамасыз ету үшін кіріктірілген құралдар қолданылады.
+    </p>
+    <ul>
+     <li>Windows Defender — зиянды бағдарламалардан қорғау.</li>
+     <li>NTFS Permissions — файлдарға рұқсаттарды басқару.</li>
+     <li>SFC — жүйелік файлдарды тексеру.</li>
+     <li>DISM — жүйелік бейнені жөндеу.</li>
+     <li>Windows Server Backup — сақтық көшірме жасау.</li>
+    </ul>
+   </div>
+
+   <div class="info-box">
+    <h3>Негізгі жүйелік каталогтар</h3>
+    <p><span class="highlight">C:\Windows\System32</span></p>
+    <p>Жүйелік бағдарламалар мен маңызды компоненттер орналасады.</p>
+    <p><span class="highlight">C:\Windows\System32\drivers</span></p>
+    <p>Құрылғылардың драйверлері орналасады.</p>
+    <p><span class="highlight">C:\Windows\WinSxS</span></p>
+    <p>Windows компоненттерінің қоймасы.</p>
+   </div>
+  </div>
+
+  <h3 style="margin:35px 0 15px">Windows жүйелік файлдарын тексеру</h3>
+
+  <div class="steps">
+   <div class="step">
+    <div class="step-num">1</div>
+    <div>
+     <h4>Терминалды ашу</h4>
+     <p>Windows Terminal немесе CMD бағдарламасын әкімші ретінде іске қосыңыз.</p>
+    </div>
+   </div>
+
+   <div class="step">
+    <div class="step-num">2</div>
+    <div style="flex:1">
+     <h4>DISM командасын орындау</h4>
+     <p>Windows жүйелік бейнесін тексеру және жөндеу.</p>
+     <div class="command-box">
+      <div class="command-head">
+       <span>COMMAND / DISM</span>
+       <button class="copy-btn" onclick="copyText('dism')">Көшіру</button>
+      </div>
+      <code id="dism">DISM.exe /Online /Cleanup-image /Restorehealth</code>
+     </div>
+    </div>
+   </div>
+
+   <div class="step">
+    <div class="step-num">3</div>
+    <div style="flex:1">
+     <h4>SFC арқылы тексеру</h4>
+     <p>Қорғалған жүйелік файлдарды тексеру және мүмкін болса жөндеу.</p>
+     <div class="command-box">
+      <div class="command-head">
+       <span>COMMAND / SFC</span>
+       <button class="copy-btn" onclick="copyText('sfc')">Көшіру</button>
+      </div>
+      <code id="sfc">sfc /scannow</code>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="note">
+   <b>Маңызды:</b> DISM және SFC командаларын әкімші құқығымен
+   орындаңыз. Алдымен DISM, содан кейін SFC қолданған дұрыс.
+  </div>
+ </div>
+</section>
+
+<!-- LINUX -->
+
+<section id="linux">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">03 / LINUX</div>
+   <h2 class="section-title">Linux жүйесін қорғау</h2>
+   <p class="section-desc">
+    Linux жүйесінде файлдардың қауіпсіздігі рұқсаттарды басқару,
+    хэштеу және жүйелік тексеру құралдары арқылы қамтамасыз етіледі.
+   </p>
+   <div class="line"></div>
+  </div>
+
+  <div class="info-grid">
+   <div class="info-box">
+    <h3>Linux жүйесінің каталогтары</h3>
+    <ul>
+     <li><b>/etc</b> — жүйелік конфигурациялар.</li>
+     <li><b>/boot</b> — жүктеу файлдары.</li>
+     <li><b>/bin</b> — негізгі командалар.</li>
+     <li><b>/usr</b> — бағдарламалар мен кітапханалар.</li>
+     <li><b>/var</b> — журналдар және өзгермелі деректер.</li>
+     <li><b>/home</b> — пайдаланушылардың жеке файлдары.</li>
+    </ul>
+   </div>
+
+   <div class="info-box">
+    <h3>Linux қорғау құралдары</h3>
+    <ul>
+     <li>chmod — файл құқықтарын өзгерту.</li>
+     <li>chown — файл иесін өзгерту.</li>
+     <li>sha256sum — файл хэшін есептеу.</li>
+     <li>fsck — файлдық жүйені тексеру.</li>
+     <li>dpkg -V — Debian пакеттерін тексеру.</li>
+     <li>rpm -Va — RPM пакеттерін тексеру.</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 style="margin:35px 0 15px">Linux командалары</h3>
+
+  <div class="command-box">
+   <div class="command-head">
+    <span>01 / FILE PERMISSIONS</span>
+    <button class="copy-btn" onclick="copyText('linux1')">Көшіру</button>
+   </div>
+   <code id="linux1">ls -l /etc</code>
+  </div>
+  <p class="section-desc">Файлдардың құқықтары мен иелері туралы ақпаратты көрсетеді.</p>
+
+  <div class="command-box">
+   <div class="command-head">
+    <span>02 / HASH CHECK</span>
+    <button class="copy-btn" onclick="copyText('linux2')">Көшіру</button>
+   </div>
+   <code id="linux2">sha256sum файл_атауы</code>
+  </div>
+  <p class="section-desc">Файлдың SHA-256 хэшін есептейді.</p>
+
+  <div class="command-box">
+   <div class="command-head">
+    <span>03 / PACKAGE VERIFICATION</span>
+    <button class="copy-btn" onclick="copyText('linux3')">Көшіру</button>
+   </div>
+   <code id="linux3">sudo dpkg -V</code>
+  </div>
+  <p class="section-desc">Debian және Ubuntu жүйелерінде орнатылған пакеттердің файлдарын тексереді.</p>
+
+  <div class="command-box">
+   <div class="command-head">
+    <span>04 / FILE SYSTEM CHECK</span>
+    <button class="copy-btn" onclick="copyText('linux4')">Көшіру</button>
+   </div>
+   <code id="linux4">sudo fsck -n /dev/ҚҰРЫЛҒЫ</code>
+  </div>
+  <p class="section-desc">Файлдық жүйені тексеру режимінде іске қосуға арналған үлгі. Нақты құрылғы атауын анықтау қажет.</p>
+
+  <div class="note">
+   Linux жүйесінде fsck құралын қолданып жөндеу жұмыстарын
+   орындағанда бөлімнің ажыратылғанына көз жеткізіңіз.
+   Маңызды деректердің сақтық көшірмесін алдын ала жасаңыз.
+  </div>
+ </div>
+</section>
+
+<!-- PROTECTION -->
+
+<section class="alt" id="protection">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">04 / SECURITY METHODS</div>
+   <h2 class="section-title">Қорғау әдістері</h2>
+   <p class="section-desc">Жүйелік файлдардың қауіпсіздігін қамтамасыз ететін негізгі технологиялар.</p>
+   <div class="line"></div>
+  </div>
+
+  <div class="grid">
+   <div class="card">
+    <div class="card-icon">🔑</div>
+    <h3>Қол жеткізуді басқару</h3>
+    <p>Пайдаланушыларға қажетті құқықтарды ғана беру.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🧮</div>
+    <h3>Хэштеу</h3>
+    <p>Файлдың бастапқы және кейінгі хэш мәндерін салыстыру.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🛡️</div>
+    <h3>Антивирустық қорғау</h3>
+    <p>Зиянды бағдарламаларды анықтау және тексеру.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">📋</div>
+    <h3>Жүйелік журналдар</h3>
+    <p>Жүйеде орын алған оқиғаларды бақылау.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🔄</div>
+    <h3>Жаңарту</h3>
+    <p>Қауіпсіздік жаңартуларын уақытылы орнату.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">💾</div>
+    <h3>Backup</h3>
+    <p>Маңызды деректердің қосымша көшірмесін сақтау.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- RECOVERY -->
+
+<section id="recovery">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">05 / DISASTER RECOVERY</div>
+   <h2 class="section-title">Апаттық қалпына келтіру</h2>
+   <p class="section-desc">
+    Апаттық қалпына келтіру — жүйенің жұмысын тоқтататын
+    ақаулардан кейін оны қайта іске қосу процесі.
+   </p>
+   <div class="line"></div>
+  </div>
+
+  <div class="recovery">
+   <h3>Disaster Recovery</h3>
+   <p>
+    Бұл процесс жүйелік файлдар бұзылғанда, сервер істен шыққанда
+    немесе маңызды деректер жоғалғанда қолданылады.
+   </p>
+   <a href="#plan" class="btn">Қалпына келтіру жоспары ↓</a>
+  </div>
+
+  <div class="grid" style="margin-top:25px">
+   <div class="card">
+    <div class="card-tag">STEP 01</div>
+    <h3>Backup</h3>
+    <p>Маңызды ақпараттардың резервтік көшірмесін жасау.</p>
+   </div>
+   <div class="card">
+    <div class="card-tag">STEP 02</div>
+    <h3>Diagnosis</h3>
+    <p>Ақаудың себебін анықтау және жүйені тексеру.</p>
+   </div>
+   <div class="card">
+    <div class="card-tag">STEP 03</div>
+    <h3>Repair</h3>
+    <p>Арнайы құралдар көмегімен жүйені жөндеу.</p>
+   </div>
+   <div class="card">
+    <div class="card-tag">STEP 04</div>
+    <h3>Restore</h3>
+    <p>Сақтық көшірмеден ақпараттарды қалпына келтіру.</p>
+   </div>
+  </div>
+
+  <h3 style="margin:40px 0 18px">Windows және Linux салыстыру</h3>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Міндеті</th>
+      <th>Windows Server</th>
+      <th>Linux</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>Файлдарды тексеру</td><td>SFC</td><td>dpkg -V / rpm -Va</td></tr>
+     <tr><td>Жүйені жөндеу</td><td>DISM</td><td>Пакеттерді қайта орнату</td></tr>
+     <tr><td>Дискіні тексеру</td><td>CHKDSK</td><td>fsck</td></tr>
+     <tr><td>Хэштеу</td><td>Get-FileHash</td><td>sha256sum</td></tr>
+     <tr><td>Резервтік көшіру</td><td>Windows Server Backup</td><td>tar / rsync</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- PLAN -->
+
+<section class="alt" id="plan">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">06 / SECURITY CHECKLIST</div>
+   <h2 class="section-title">Қауіпсіздік бақылау тізімі</h2>
+   <p class="section-desc">Жүйенің қауіпсіздік жағдайын бақылауға арналған тапсырмалар.</p>
+   <div class="line"></div>
+  </div>
+
+  <div class="checklist">
+   <h3>Жүйелік тексеру</h3>
+   <div id="checks">
+    <label class="check-item"><input type="checkbox"> Жүйелік жаңартуларды тексеру</label>
+    <label class="check-item"><input type="checkbox"> Антивирустық тексеру жүргізу</label>
+    <label class="check-item"><input type="checkbox"> Файлдардың бүтіндігін тексеру</label>
+    <label class="check-item"><input type="checkbox"> Жүйелік журналдарды қарау</label>
+    <label class="check-item"><input type="checkbox"> Резервтік көшірме жасау</label>
+    <label class="check-item"><input type="checkbox"> Қалпына келтіру жоспарын тексеру</label>
+   </div>
+   <div class="progress-bg"><div class="progress" id="progress"></div></div>
+   <p id="progressText" style="color:var(--muted);font-size:13px">Орындалған тапсырмалар: 0 / 6</p>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">07 / KNOWLEDGE TEST</div>
+   <h2 class="section-title">Білімді тексеру</h2>
+   <p class="section-desc">Өткен тақырыптар бойынша тест тапсырмалары.</p>
+   <div class="line"></div>
+  </div>
+
+  <div class="quiz-box">
+   <form id="quizForm">
+
+    <div class="question">
+     <h3>1. Windows жүйесінде жүйелік файлдарды тексеретін құрал?</h3>
+     <label class="answer"><input type="radio" name="q1" value="a"> SFC</label>
+     <label class="answer"><input type="radio" name="q1" value="b"> Paint</label>
+     <label class="answer"><input type="radio" name="q1" value="c"> Calculator</label>
+    </div>
+
+    <div class="question">
+     <h3>2. Linux жүйесінде файлдық жүйені тексеру құралы?</h3>
+     <label class="answer"><input type="radio" name="q2" value="a"> chmod</label>
+     <label class="answer"><input type="radio" name="q2" value="b"> fsck</label>
+     <label class="answer"><input type="radio" name="q2" value="c"> mkdir</label>
+    </div>
+
+    <div class="question">
+     <h3>3. Backup дегеніміз не?</h3>
+     <label class="answer"><input type="radio" name="q3" value="a"> Файлды жою</label>
+     <label class="answer"><input type="radio" name="q3" value="b"> Жүйені өшіру</label>
+     <label class="answer"><input type="radio" name="q3" value="c"> Резервтік көшірме</label>
+    </div>
+
+    <div class="question">
+     <h3>4. DISM қандай міндет атқарады?</h3>
+     <label class="answer"><input type="radio" name="q4" value="a"> Windows жүйелік бейнесін жөндеу</label>
+     <label class="answer"><input type="radio" name="q4" value="b"> Музыка тыңдау</label>
+     <label class="answer"><input type="radio" name="q4" value="c"> Сурет салу</label>
+    </div>
+
+    <div class="question">
+     <h3>5. SHA-256 не үшін пайдаланылады?</h3>
+     <label class="answer"><input type="radio" name="q5" value="a"> Файлды жою</label>
+     <label class="answer"><input type="radio" name="q5" value="b"> Хэш мәнін есептеу</label>
+     <label class="answer"><input type="radio" name="q5" value="c"> Жүйені өшіру</label>
+    </div>
+
+    <div class="question">
+     <h3>6. Disaster Recovery дегеніміз не?</h3>
+     <label class="answer"><input type="radio" name="q6" value="a"> Интернетке қосылу</label>
+     <label class="answer"><input type="radio" name="q6" value="b"> Файл атауын өзгерту</label>
+     <label class="answer"><input type="radio" name="q6" value="c"> Апаттан кейін жүйені қалпына келтіру</label>
+    </div>
+
+    <div class="question">
+     <h3>7. Linux жүйесінде файл құқықтарын көру командасы?</h3>
+     <label class="answer"><input type="radio" name="q7" value="a"> ls -l</label>
+     <label class="answer"><input type="radio" name="q7" value="b"> shutdown</label>
+     <label class="answer"><input type="radio" name="q7" value="c"> clear</label>
+    </div>
+
+    <button type="button" class="btn" onclick="checkQuiz()">Нәтижені тексеру →</button>
+    <button type="reset" class="btn btn-outline" onclick="resetQuiz()">Қайта бастау</button>
+   </form>
+   <div id="result"></div>
+  </div>
+ </div>
+</section>
+
+<!-- SOURCES -->
+
+<section class="alt" id="sources">
+ <div class="container">
+  <div class="section-top">
+   <div class="section-number">08 / DOCUMENTATION</div>
+   <h2 class="section-title">Пайдаланылған дереккөздер</h2>
+   <p class="section-desc">Операциялық жүйелердің ресми құжаттамалары.</p>
+   <div class="line"></div>
+  </div>
+
+  <a class="source" href="https://learn.microsoft.com/en-us/windows-server/" target="_blank">
+   <span>01</span> Microsoft Learn — Windows Server
+  </a>
+  <a class="source" href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image" target="_blank">
+   <span>02</span> Microsoft — DISM және Windows Image жөндеу
+  </a>
+  <a class="source" href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc" target="_blank">
+   <span>03</span> Microsoft — SFC командасы
+  </a>
+  <a class="source" href="https://docs.redhat.com/" target="_blank">
+   <span>04</span> Red Hat — Linux құжаттамасы
+  </a>
+  <a class="source" href="https://ubuntu.com/server/docs" target="_blank">
+   <span>05</span> Ubuntu — Server құжаттамасы
+  </a>
+  <p style="color:var(--muted);font-size:12px;margin-top:15px">
+   Қаралған күні: 07.12.2026
+  </p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-content">
+   <div>
+    <div class="logo">SYSTEM<span>GUARD.</span></div>
+    <p>Операциялық жүйелердің қауіпсіздігі және қалпына келтіру.</p>
+   </div>
+   <div>
+    <h3>Бөлімдер</h3>
+    <p><a href="#windows">Windows Server</a></p>
+    <p><a href="#linux">Linux</a></p>
+    <p><a href="#recovery">Қалпына келтіру</a></p>
+    <p><a href="#quiz">Тест</a></p>
+   </div>
+   <div>
+    <h3>Жоба туралы</h3>
+    <p>Оқу жобасы</p>
+    <p>Ақпараттық қауіпсіздік жүйелері</p>
+    <p>2026 жыл</p>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 SYSTEMGUARD. Оқу мақсатында жасалған веб-сайт.
+  </div>
+ </div>
+</footer>
+
+<script>
+// MENU
+function toggleMenu(){
+ document.getElementById('navLinks').classList.toggle('active');
+}
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('active');
+ });
+});
+
+// THEME
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ localStorage.setItem('sgTheme',
+ document.body.classList.contains('light')?'light':'dark');
+}
+if(localStorage.getItem('sgTheme')==='light'){
+ document.body.classList.add('light');
+}
+
+// COPY COMMAND
+function copyText(id){
+ const text=document.getElementById(id).innerText;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert('Команда көшірілді!'))
+   .catch(()=>fallbackCopy(text));
+ }else{
+  fallbackCopy(text);
+ }
+}
+function fallbackCopy(text){
+ const area=document.createElement('textarea');
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ document.execCommand('copy');
+ area.remove();
+ alert('Команда көшірілді!');
+}
+
+// CHECKLIST PROGRESS
+const checkboxes=document.querySelectorAll('#checks input');
+function updateProgress(){
+ let count=0;
+ checkboxes.forEach(c=>{if(c.checked)count++});
+ const percent=count/checkboxes.length*100;
+ document.getElementById('progress').style.width=percent+'%';
+ document.getElementById('progressText').innerText=
+ 'Орындалған тапсырмалар: '+count+' / '+checkboxes.length;
+}
+checkboxes.forEach(c=>c.addEventListener('change',updateProgress));
+
+// QUIZ
+function checkQuiz(){
+ const answers={
+  q1:'a',q2:'b',q3:'c',q4:'a',
+  q5:'b',q6:'c',q7:'a'
+ };
+ let score=0;
+ let answered=0;
+
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===answers[q])score++;
+  }
+ }
+
+ const result=document.getElementById('result');
+ result.classList.add('show');
+
+ if(answered!==7){
+  result.style.color='#D3975C';
+  result.innerHTML='Барлық сұраққа жауап беріңіз! Жауап берілгені: '+answered+'/7';
+  return;
+ }
+
+ result.style.color='#D3975C';
+ result.innerHTML=
+ 'Сіздің нәтижеңіз: '+score+'/7 ('+
+ Math.round(score/7*100)+'%)'+
+ (score>=6?' — Өте жақсы нәтиже!':
+ score>=4?' — Жақсы!':' — Тақырыпты қайталап көріңіз.');
+}
+
+function resetQuiz(){
+ const result=document.getElementById('result');
+ result.classList.remove('show');
+ result.innerHTML='';
+}
+</script>
+
+</body>
+</html>
+    
+</body>
+</html>
